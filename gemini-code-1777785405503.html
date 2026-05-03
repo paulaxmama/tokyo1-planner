@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hokkaido Winter Trip</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .snow-bg { background: linear-gradient(to bottom, #e0f2fe, #ffffff); }
+        /* 隱藏捲軸但保持滾動 */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="snow-bg">
+    <div id="app" class="max-w-md mx-auto min-h-screen shadow-2xl relative bg-white pb-20">
+        
+        <!-- Header Banner -->
+        <header class="relative w-full h-[250px] overflow-hidden">
+            <img :src="bannerSrc" alt="Tokyo Banner" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-sky-900/50 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 text-white">
+                <h1 class="text-2xl font-light tracking-widest">HOKKAIDO</h1>
+                <p class="text-sm opacity-80 uppercase tracking-tighter">Winter Journey 2024</p>
+            </div>
+        </header>
+
+        <!-- 行程列表 -->
+        <main class="px-5 -mt-6 relative z-10">
+            <div v-for="(item, index) in schedule" :key="index" 
+                 class="glass-card rounded-2xl p-5 mb-4 shadow-sm border-l-4 border-sky-400 transform transition-active active:scale-95">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1">
+                        <span class="text-xs font-bold text-sky-500 uppercase tracking-widest">{{ item.time }}</span>
+                        <h3 class="text-lg font-medium text-slate-800 mt-1">{{ item.title }}</h3>
+                        <p class="text-sm text-slate-500 mt-1 flex items-center">
+                            <i class="fa-solid fa-location-dot mr-1"></i> {{ item.location }}
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <!-- Google Maps 導航按鈕 -->
+                        <button @click="openNav(item.address)" 
+                                class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center hover:bg-sky-500 hover:text-white transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部導覽列 (App 風格) -->
+        <nav class="fixed bottom-0 max-w-md w-full bg-white/90 backdrop-blur-md border-t border-slate-100 h-16 flex items-center justify-around px-6 z-20">
+            <div class="flex flex-col items-center text-sky-600">
+                <i class="fa-solid fa-calendar-day text-xl"></i>
+                <span class="text-[10px] mt-1">行程</span>
+            </div>
+            <div @click="openGoogleMaps" class="flex flex-col items-center text-slate-400 hover:text-sky-500 cursor-pointer">
+                <i class="fa-solid fa-map-location-dot text-xl"></i>
+                <span class="text-[10px] mt-1">地圖</span>
+            </div>
+            <div class="flex flex-col items-center text-slate-400 hover:text-sky-500 cursor-pointer">
+                <i class="fa-solid fa-gear text-xl"></i>
+                <span class="text-[10px] mt-1">設定</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    // 請確保圖檔放在與 index.html 相同資料夾，或使用完整路徑
+                    bannerSrc: 'tokyo.jpg', 
+                    schedule: [
+                        { time: '09:00', title: '札幌電視塔', location: '大通公園', address: 'Sapporo TV Tower' },
+                        { time: '12:30', title: '二条市場 海鮮飯', location: '札幌市中央區', address: 'Nijo Market' },
+                        { time: '15:00', title: '小樽運河散策', location: '小樽市', address: 'Otaru Canal' },
+                        { time: '18:00', title: '成吉思汗烤肉', location: '薄野', address: 'Susukino' }
+                    ]
+                }
+            },
+            methods: {
+                // 開啟 Google Maps 導航
+                openNav(address) {
+                    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+                    window.open(url, '_blank');
+                },
+                // 開啟 Google Maps 定位地圖
+                openGoogleMaps() {
+                    window.open('https://www.google.com/maps', '_blank');
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+</html>
